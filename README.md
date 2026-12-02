@@ -10,6 +10,35 @@ A React frontend and FastAPI backend turn a story graph into clips, then show ch
 
 **Status:** local MVP, version 0.2.0. The screenshot uses local placeholder clips. Live provider output is not included in this release.
 
+## System architecture
+
+```mermaid
+flowchart LR
+  A[Text concept / source video] --> B[Story planning]
+  B --> C[Branching story graph]
+  C --> D[Segment prompts and shared style]
+  D --> E[Mock or configured video provider]
+  E --> F[FFmpeg clip assembly]
+  F --> G[Interactive React player]
+  G --> H[Viewer choice]
+  H --> G
+```
+
+### Story creation interface
+
+![Create a branching story in the local interface](docs/images/create-story.png)
+
+*Original project screenshot. Local demo uses placeholder clips rather than live AI-generated video.*
+
+| Layer | Responsibility |
+| --- | --- |
+| React frontend | Story input, job status and interactive playback |
+| FastAPI backend | Planning, generation jobs and history |
+| Video adapters | Local mock mode or configured Veo/fal providers |
+| FFmpeg | Segment assembly |
+
+[Read the architecture and API documentation](docs/ARCHITECTURE.md)
+
 ## Features
 
 - Text concepts or source-video uploads.
